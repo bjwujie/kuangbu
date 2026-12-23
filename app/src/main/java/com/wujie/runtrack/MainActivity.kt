@@ -53,6 +53,12 @@ class MainActivity : AppCompatActivity() {
     private lateinit var ringUnlock: RingProgressView
     private lateinit var hintStop: TextView
     private lateinit var hintUnlock: TextView
+    private lateinit var metronomePanel: View
+    private lateinit var btnMetronomeSwitch: TextView
+    private lateinit var bpmDial: BpmDialView
+    private var lastDialVisible = false
+    private var lastMetronomeOn = false
+    private var lastDialBpm = -1
 
     private var lastSeenDoneVersion = 0
     private var lastBtnState = -1   // 0=播放 1=暂停，避免重复 setImageResource
@@ -125,6 +131,7 @@ class MainActivity : AppCompatActivity() {
                     }
                 }
             }
+            syncMetronomePanel()
             // 服务刚结束一次记录 → 弹提示 / 跳详情
             if (TrackingService.doneVersion != lastSeenDoneVersion) {
                 lastSeenDoneVersion = TrackingService.doneVersion
@@ -164,6 +171,10 @@ class MainActivity : AppCompatActivity() {
         ringUnlock = findViewById(R.id.ringUnlock)
         hintStop = findViewById(R.id.hintStop)
         hintUnlock = findViewById(R.id.hintUnlock)
+        metronomePanel = findViewById(R.id.metronomePanel)
+        btnMetronomeSwitch = findViewById(R.id.btnMetronomeSwitch)
+        bpmDial = findViewById(R.id.bpmDial)
+        setupMetronomeDial()
 
         lastSeenDoneVersion = TrackingService.doneVersion
         lastBtnState = -1
@@ -254,6 +265,59 @@ class MainActivity : AppCompatActivity() {
             !runActive() && !hasUnfinishedSession
         ) {
             startTracking()
+        }
+    }
+
+    /** 计时页右侧步频拨盘：上下滑逐档调 BPM，顶部方框开关可随时开关 */
+    private fun setupMetronomeDial() {
+        bpmDial.bpm = UserPrefs.getMetronomeBpm(this)
+        bpmDial.beatOn = UserPrefs.getMetronomeEnabled(this)
+        bpmDial.onBpmChanged = { v ->
+            UserPrefs.setMetronomeBpm(this, v)
+            // 已在跑且节拍开着：立刻按新步频打拍，不用等下一轮
+            if (TrackingService.liveRunning && !TrackingService.livePaused &&
+                UserPrefs.getMetronomeEnabled(this)
+            ) {
+                Metronome.start(this, v)
+            }
+        }
+        btnMetronomeSwitch.setOnClickListener {
+            val on = !UserPrefs.getMetronomeEnabled(this)
+            UserPrefs.setMetronomeEnabled(this, on)
+            syncMetronomePanel()
+            if (on) {
+                if (TrackingService.liveRunning && !TrackingService.livePaused) {
+                    Metronome.start(this, UserPrefs.getMetronomeBpm(this))
+                }
+                Toast.makeText(this, "节拍器已开启 · ${UserPrefs.getMetronomeBpm(this)} 步/分钟", Toast.LENGTH_SHORT).show()
+            } else {
+                Metronome.stop()
+                Toast.makeText(this, "节拍器已关闭", Toast.LENGTH_SHORT).show()
+            }
+        }
+    }
+
+    /** 只在跑步中且未锁定时显示，并与设置页共用同一组偏好 */
+    private fun syncMetronomePanel() {
+        val show = TrackingService.liveRunning && !locked
+        if (show != lastDialVisible) {
+            metronomePanel.visibility = if (show) View.VISIBLE else View.GONE
+            lastDialVisible = show
+        }
+        if (!show) return
+        val on = UserPrefs.getMetronomeEnabled(this)
+        if (on != lastMetronomeOn) {
+            bpmDial.beatOn = on
+            btnMetronomeSwitch.setBackgroundResource(
+                if (on) R.drawable.bg_bpm_switch_on else R.drawable.bg_bpm_switch_off
+            )
+            btnMetronomeSwitch.text = if (on) "✓" else ""
+            lastMetronomeOn = on
+        }
+        val bpm = UserPrefs.getMetronomeBpm(this)
+        if (bpm != lastDialBpm) {
+            bpmDial.bpm = bpm
+            lastDialBpm = bpm
         }
     }
 
@@ -437,6 +501,7 @@ class MainActivity : AppCompatActivity() {
         tvElevation.visibility = if (on) View.GONE else View.VISIBLE
         normalBar.visibility = if (on) View.GONE else View.VISIBLE
         unlockBar.visibility = if (on) View.VISIBLE else View.GONE
+        syncMetronomePanel()
         if (!on) {
             hintUnlock.visibility = View.GONE
             ringUnlock.active = false

@@ -150,14 +150,51 @@
                 android:textColor="#1B3A2E"
                 android:layout_marginTop="32dp" />
 
-            <TextView
+            <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:text="无界\n本地记录 · 不联网上传 · 隐私只在自己手机"
-                android:textSize="14sp"
-                android:textColor="#4A6357"
-                android:lineSpacingExtra="6dp"
-                android:layout_marginTop="12dp" />
+                android:orientation="horizontal"
+                android:gravity="center_vertical"
+                android:layout_marginTop="14dp">
+
+                <ImageView
+                    android:id="@+id/ivAuthorAvatar"
+                    android:layout_width="38dp"
+                    android:layout_height="38dp"
+                    android:src="@drawable/author_wujie"
+                    android:contentDescription="作者头像" />
+
+                <ImageView
+                    android:layout_width="30dp"
+                    android:layout_height="30dp"
+                    android:layout_marginStart="6dp"
+                    android:src="@drawable/ic_paw_badge"
+                    android:contentDescription="小爪头像" />
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:orientation="vertical"
+                    android:layout_marginStart="12dp">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="无界 · 小爪"
+                        android:textSize="15sp"
+                        android:textStyle="bold"
+                        android:textColor="#1B3A2E" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="本地记录 · 不联网上传 · 隐私只在自己手机"
+                        android:textSize="13sp"
+                        android:textColor="#4A6357"
+                        android:layout_marginTop="3dp" />
+                </LinearLayout>
+            </LinearLayout>
 
         </LinearLayout>
     </ScrollView>

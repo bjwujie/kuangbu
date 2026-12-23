@@ -1,8 +1,12 @@
 package com.wujie.runtrack
 
 import android.content.pm.PackageManager
+import android.graphics.Outline
 import android.os.Bundle
+import android.view.View
+import android.view.ViewOutlineProvider
 import android.widget.Button
+import android.widget.ImageView
 import android.widget.TextView
 import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
@@ -29,6 +33,17 @@ class AboutActivity : AppCompatActivity() {
 
         findViewById<TextView>(R.id.tvChangelog).text = changelog
 
+        // 作者头像：固定用无界本人照片，圆形裁剪，与「我的」页自定义头像互不影响
+        findViewById<ImageView>(R.id.ivAuthorAvatar).apply {
+            outlineProvider = object : ViewOutlineProvider() {
+                override fun getOutline(view: View, outline: Outline) {
+                    outline.setOval(0, 0, view.width, view.height)
+                }
+            }
+            clipToOutline = true
+            setImageResource(R.drawable.author_wujie)
+        }
+
         findViewById<Button>(R.id.btnCheckUpdate).setOnClickListener {
             UpdateChecker.checkAsync(this)
             Toast.makeText(this, "已开始检查更新，有新版本会通知你", Toast.LENGTH_SHORT).show()
@@ -43,6 +58,7 @@ class AboutActivity : AppCompatActivity() {
     /** 更新日志：新版本写在最上面 */
     private val changelog: String
         get() = listOf(
+            "v2.3  关于页作者头像与小爪；新增步频节拍器，跑步页可随时开关与逐档微调",
 		    "v2.2  修改为浅色系，添加天气组件",
             "v1.6  新增里程趣味换算（详情页显示地标等效距离）",
             "v1.4  海报底图按风格独立选择，不再与地图设置冲突",

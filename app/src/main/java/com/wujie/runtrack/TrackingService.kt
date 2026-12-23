@@ -834,6 +834,7 @@ class TrackingService : Service(), LocationListener {
         liveDuration = elapsedMs
         // 恢复判定改成"距离窗口"，所以 GPS 必须留着；只停 tick 省电
         tickHandler.removeCallbacks(tickRunnable)
+        Metronome.stop()
         refreshNotification(totalDistance, elapsedMs, paused = true)
         // 自动暂停：播预录人声"运动已暂停"（本机 TTS 引擎全部初始化失败，不能靠 TTS）
         playHintClip(R.raw.pause)
@@ -1000,6 +1001,9 @@ class TrackingService : Service(), LocationListener {
             // 权限没给全，界面层会提示；这里不崩
         }
         registerStepSensor()
+        if (UserPrefs.getMetronomeEnabled(this)) {
+            Metronome.start(this, UserPrefs.getMetronomeBpm(this))
+        }
     }
 
     /** 暂停：结存本段时长、停 GPS 和 tick，但保留轨迹点和累计距离 */
@@ -1016,6 +1020,7 @@ class TrackingService : Service(), LocationListener {
         tickHandler.removeCallbacks(tickRunnable)
         locationManager?.removeUpdates(this)
         unregisterStepSensor()   // 手动暂停/超速暂停：传感器也停，彻底省电
+        Metronome.stop()
         refreshNotification(totalDistance, elapsedMs, paused = true)
         // 手动暂停播本地"运动已暂停"；自动暂停交给 TTS 播专门话术，避免两段语音叠在一起
         if (!auto) playVoice(R.raw.pause)
@@ -1071,6 +1076,9 @@ class TrackingService : Service(), LocationListener {
             playVoice(R.raw.restore)   // 手动恢复：用户自己点的，立刻给反馈
         }
         saveSession(force = true)
+        if (UserPrefs.getMetronomeEnabled(this)) {
+            Metronome.start(this, UserPrefs.getMetronomeBpm(this))
+        }
     }
 
     /**
@@ -1162,6 +1170,7 @@ class TrackingService : Service(), LocationListener {
         liveAutoPaused = false
         autoPausedByInactivity = false
         releaseWakeLock()
+        Metronome.stop()
         tickHandler.removeCallbacks(tickRunnable)
         locationManager?.removeUpdates(this)
         unregisterStepSensor()
@@ -1510,6 +1519,7 @@ class TrackingService : Service(), LocationListener {
         tts = null
         ttsReady = false
         VoiceAudioFocus.releaseAll()
+        Metronome.release()
         super.onDestroy()
     }
 

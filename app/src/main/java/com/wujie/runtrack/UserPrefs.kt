@@ -19,6 +19,8 @@ object UserPrefs {
     private const val KEY_PB_PENDING = "pb_pending"       // 待补播的话术：recordId|文本
     private const val KEY_PB_LAST_PLAYED = "pb_last_played" // 最近一条已成功播报的 PB 记录 id
     private const val KEY_DISTANCE_CALIB = "distance_calib"  // 距离校准系数（默认 1.0）
+    private const val KEY_METRONOME_ON = "metronome_on"      // 步频节拍器开关（默认关闭）
+    private const val KEY_METRONOME_BPM = "metronome_bpm"    // 步频节拍器目标步频（默认 180）
     private const val KEY_ACHIEVEMENTS = "achievements"     // 成就（StringSet，存展示文案）
     private const val KEY_PB_RULE_V2 = "pb_rule_v2"         // 是否已按"标准距离插值"新规则重算过 PB
 
@@ -211,4 +213,23 @@ object UserPrefs {
     }
 
     fun hasDistanceCalibration(context: Context): Boolean = prefs(context).contains(KEY_DISTANCE_CALIB)
+
+    // ===== 步频节拍器（默认关闭）=====
+
+    fun getMetronomeEnabled(context: Context): Boolean =
+        prefs(context).getBoolean(KEY_METRONOME_ON, false)
+
+    fun setMetronomeEnabled(context: Context, enabled: Boolean) {
+        prefs(context).edit().putBoolean(KEY_METRONOME_ON, enabled).apply()
+    }
+
+    fun getMetronomeBpm(context: Context): Int =
+        prefs(context).getInt(KEY_METRONOME_BPM, Metronome.DEFAULT_BPM)
+            .coerceIn(Metronome.MIN_BPM, Metronome.MAX_BPM)
+
+    fun setMetronomeBpm(context: Context, bpm: Int) {
+        prefs(context).edit().putInt(
+            KEY_METRONOME_BPM, bpm.coerceIn(Metronome.MIN_BPM, Metronome.MAX_BPM)
+        ).apply()
+    }
 }

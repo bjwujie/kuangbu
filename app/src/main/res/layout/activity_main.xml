@@ -64,11 +64,16 @@
         android:paddingBottom="6dp"
         android:layout_marginTop="20dp" />
 
-    <!-- 中部数据区：超大数字（Rajdhani 运动风字体） -->
-    <LinearLayout
+    <!-- 中部数据区：中央超大数字 + 右侧竖向步频微调 -->
+    <FrameLayout
         android:layout_width="match_parent"
         android:layout_height="0dp"
         android:layout_weight="1"
+        android:clipChildren="false">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
         android:orientation="vertical"
         android:gravity="center"
         android:clipChildren="false">
@@ -133,6 +138,35 @@
             android:textColor="#9BA0AA"
             android:layout_marginTop="20dp" />
     </LinearLayout>
+
+        <!-- 右侧步频节拍器：顶部方框开关 + 竖向滑动微调尺，仅跑步中显示 -->
+        <LinearLayout
+            android:id="@+id/metronomePanel"
+            android:layout_width="76dp"
+            android:layout_height="wrap_content"
+            android:layout_gravity="end|center_vertical"
+            android:orientation="vertical"
+            android:gravity="end"
+            android:visibility="gone">
+
+            <TextView
+                android:id="@+id/btnMetronomeSwitch"
+                android:layout_width="26dp"
+                android:layout_height="26dp"
+                android:gravity="center"
+                android:textColor="#FFFFFF"
+                android:textSize="15sp"
+                android:textStyle="bold"
+                android:background="@drawable/bg_bpm_switch_off"
+                android:contentDescription="节拍器开关" />
+
+            <com.wujie.runtrack.BpmDialView
+                android:id="@+id/bpmDial"
+                android:layout_width="76dp"
+                android:layout_height="260dp"
+                android:layout_marginTop="10dp" />
+        </LinearLayout>
+    </FrameLayout>
 
     <!-- 底部：正常按钮组 / 锁定态解锁按钮，两者互斥 -->
     <FrameLayout
