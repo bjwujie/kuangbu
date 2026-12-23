@@ -1,0 +1,291 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#0C2A20"
+    android:clipChildren="false">
+
+    <!-- 背景图（用户自定义或默认） -->
+    <ImageView
+        android:id="@+id/ivBg"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:scaleType="centerCrop"
+        android:src="@drawable/bg_home_guide"
+        android:contentDescription="首页背景" />
+
+    <!-- 顶部渐暗蒙版，保证状态栏与按钮可读 -->
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="180dp"
+        android:background="@drawable/bg_top_shade" />
+
+    <!-- 顶部天气横条：固定北京，点一下可刷新 -->
+    <LinearLayout
+        android:id="@+id/weatherBar"
+        android:layout_width="326dp"
+        android:layout_height="40dp"
+        android:layout_gravity="top|center_horizontal"
+        android:layout_marginTop="60dp"
+        android:background="@drawable/bg_stat_card"
+        android:clickable="true"
+        android:focusable="true"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingStart="14dp"
+        android:paddingTop="0dp"
+        android:paddingEnd="14dp"
+        android:paddingBottom="0dp">
+
+        <TextView
+            android:id="@+id/tvWeatherCity"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="北京"
+            android:textColor="#1B3A2E"
+            android:textSize="13sp"
+            android:textStyle="bold" />
+
+        <ImageView
+            android:id="@+id/ivWeatherIcon"
+            android:layout_width="26dp"
+            android:layout_height="26dp"
+            android:layout_marginStart="10dp"
+            android:contentDescription="天气图标"
+            android:src="@drawable/tw_small_day_02" />
+
+        <TextView
+            android:id="@+id/tvWeatherText"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="6dp"
+            android:text="天气获取中"
+            android:textColor="#1B3A2E"
+            android:textSize="13sp" />
+
+        <TextView
+            android:id="@+id/tvWeatherTemp"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="8dp"
+            android:text="--℃"
+            android:textColor="#1B3A2E"
+            android:textSize="14sp"
+            android:textStyle="bold" />
+
+        <View
+            android:layout_width="0dp"
+            android:layout_height="1dp"
+            android:layout_weight="1" />
+
+        <TextView
+            android:id="@+id/tvWeatherAqi"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text=""
+            android:textColor="#F4A460"
+            android:textSize="12sp" />
+    </LinearLayout>
+
+    <!-- 统计卡片：累计跑步 / 本周跑步（数据在 HomeActivity 里填） -->
+    <LinearLayout
+        android:id="@+id/statCards"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="top|center_horizontal"
+        android:layout_marginTop="110dp"
+        android:orientation="horizontal"
+        android:baselineAligned="false">
+
+        <!-- 累计跑步 -->
+        <LinearLayout
+            android:id="@+id/cardTotal"
+            android:layout_width="159dp"
+            android:layout_height="172dp"
+            android:background="@drawable/bg_stat_card"
+            android:orientation="vertical"
+            android:padding="14dp">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:drawablePadding="4dp"
+                android:text="累计跑步"
+                android:textColor="#5A7A6E"
+                android:textSize="12sp" />
+
+            <!-- 数字与单位同行 -->
+            <LinearLayout
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:gravity="bottom"
+                android:orientation="horizontal"
+                android:baselineAligned="false">
+
+                <TextView
+                    android:id="@+id/tvTotalKm"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="0.00"
+                    android:fontFamily="@font/abel_regular"
+                    android:textColor="#1B3A2E"
+                    android:textSize="54sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="6dp"
+                    android:paddingBottom="5dp"
+                    android:text="公里"
+                    android:textColor="#5A7A6E"
+                    android:textSize="13sp" />
+            </LinearLayout>
+
+            <!-- 跑步等级 + 升级进度（参照咕咚累计跑步卡） -->
+            <TextView
+                android:id="@+id/tvHomeLevel"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:text="初阶跑者 ★"
+                android:textColor="#1B3A2E"
+                android:textSize="13sp"
+                android:textStyle="bold" />
+
+            <ProgressBar
+                android:id="@+id/pbLevel"
+                style="?android:attr/progressBarStyleHorizontal"
+                android:layout_width="match_parent"
+                android:layout_height="6dp"
+                android:layout_marginTop="5dp"
+                android:max="1000"
+                android:progressDrawable="@drawable/bg_level_progress" />
+
+            <TextView
+                android:id="@+id/tvLevelHint"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:text="离升级还差 5.00 公里"
+                android:textColor="#5A7A6E"
+                android:textSize="11sp" />
+        </LinearLayout>
+
+        <!-- 本周跑步 + 周日历 -->
+        <LinearLayout
+            android:id="@+id/cardWeek"
+            android:layout_width="159dp"
+            android:layout_height="172dp"
+            android:layout_marginStart="8dp"
+            android:background="@drawable/bg_stat_card"
+            android:orientation="vertical"
+            android:padding="14dp">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="本周跑步"
+                android:textColor="#5A7A6E"
+                android:textSize="12sp" />
+
+            <!-- 数字与单位同行 -->
+            <LinearLayout
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:gravity="bottom"
+                android:orientation="horizontal"
+                android:baselineAligned="false">
+
+                <TextView
+                    android:id="@+id/tvWeekKm"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="0.00"
+                    android:fontFamily="@font/abel_regular"
+                    android:textColor="#1B3A2E"
+                    android:textSize="54sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="6dp"
+                    android:paddingBottom="5dp"
+                    android:text="公里"
+                    android:textColor="#5A7A6E"
+                    android:textSize="13sp" />
+            </LinearLayout>
+
+            <!-- 周日历：一~日，今日高亮 -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="20dp"
+                android:orientation="horizontal"
+                android:baselineAligned="false">
+
+                <TextView android:id="@+id/tvDay0" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:gravity="center" android:text="一" android:textColor="#5A7A6E" android:textSize="12sp" />
+                <TextView android:id="@+id/tvDay1" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:gravity="center" android:text="二" android:textColor="#5A7A6E" android:textSize="12sp" />
+                <TextView android:id="@+id/tvDay2" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:gravity="center" android:text="三" android:textColor="#5A7A6E" android:textSize="12sp" />
+                <TextView android:id="@+id/tvDay3" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:gravity="center" android:text="四" android:textColor="#5A7A6E" android:textSize="12sp" />
+                <TextView android:id="@+id/tvDay4" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:gravity="center" android:text="五" android:textColor="#5A7A6E" android:textSize="12sp" />
+                <TextView android:id="@+id/tvDay5" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:gravity="center" android:text="六" android:textColor="#5A7A6E" android:textSize="12sp" />
+                <TextView android:id="@+id/tvDay6" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:gravity="center" android:text="日" android:textColor="#5A7A6E" android:textSize="12sp" />
+            </LinearLayout>
+
+            <!-- 打卡圆点：本周有记录的那天高亮 -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                android:orientation="horizontal"
+                android:baselineAligned="false">
+
+                <FrameLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1"><View android:id="@+id/vDot0" android:layout_width="9dp" android:layout_height="9dp" android:layout_gravity="center" android:background="@drawable/bg_dot_idle" /></FrameLayout>
+                <FrameLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1"><View android:id="@+id/vDot1" android:layout_width="9dp" android:layout_height="9dp" android:layout_gravity="center" android:background="@drawable/bg_dot_idle" /></FrameLayout>
+                <FrameLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1"><View android:id="@+id/vDot2" android:layout_width="9dp" android:layout_height="9dp" android:layout_gravity="center" android:background="@drawable/bg_dot_idle" /></FrameLayout>
+                <FrameLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1"><View android:id="@+id/vDot3" android:layout_width="9dp" android:layout_height="9dp" android:layout_gravity="center" android:background="@drawable/bg_dot_idle" /></FrameLayout>
+                <FrameLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1"><View android:id="@+id/vDot4" android:layout_width="9dp" android:layout_height="9dp" android:layout_gravity="center" android:background="@drawable/bg_dot_idle" /></FrameLayout>
+                <FrameLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1"><View android:id="@+id/vDot5" android:layout_width="9dp" android:layout_height="9dp" android:layout_gravity="center" android:background="@drawable/bg_dot_idle" /></FrameLayout>
+                <FrameLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1"><View android:id="@+id/vDot6" android:layout_width="9dp" android:layout_height="9dp" android:layout_gravity="center" android:background="@drawable/bg_dot_idle" /></FrameLayout>
+            </LinearLayout>
+        </LinearLayout>
+    </LinearLayout>
+
+    <!-- 底部上方：去运动圆角按钮（四边内边距一致，与底栏留 24dp 间距） -->
+
+    <!-- 底部栏 -->
+    <TextView
+        android:id="@+id/btnGo"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="bottom|center_horizontal"
+        android:layout_marginBottom="104dp"
+        android:background="@drawable/bg_go_button"
+        android:clickable="true"
+        android:elevation="4dp"
+        android:focusable="true"
+        android:gravity="center"
+        android:paddingStart="28dp"
+        android:paddingTop="14dp"
+        android:paddingEnd="28dp"
+        android:paddingBottom="14dp"
+        android:shadowColor="#66000000"
+        android:shadowDx="0"
+        android:shadowDy="1"
+        android:shadowRadius="2"
+        android:text="开始跑步"
+        android:textColor="#FFFFFF"
+        android:textSize="18sp" />
+
+    <include
+        android:id="@+id/bottomBar"
+        layout="@layout/view_bottom_bar"
+        android:layout_width="match_parent"
+        android:layout_height="80dp"
+        android:layout_gravity="bottom" />
+
+</FrameLayout>

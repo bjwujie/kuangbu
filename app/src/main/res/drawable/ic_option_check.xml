@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 右侧选中勾：选中显示，未选中占位保持排版 -->
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:state_checked="true" android:drawable="@drawable/ic_check_green" />
+    <item android:drawable="@drawable/ic_check_blank" />
+</selector>

@@ -1,0 +1,258 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:background="@drawable/bg_profile_gradient">
+
+    <!-- 顶部：返回 + 标题（与我的页/关于页一致，渐变从屏幕顶部起） -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:gravity="center_vertical"
+        android:paddingStart="24dp"
+        android:paddingEnd="24dp"
+        android:paddingTop="48dp"
+        android:paddingBottom="12dp"
+        android:background="@android:color/transparent">
+
+        <ImageView
+            android:id="@+id/btnBack"
+            android:layout_width="36dp"
+            android:layout_height="36dp"
+            android:src="@drawable/ic_back"
+            android:tint="#1B3A2E"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:contentDescription="返回"
+            android:padding="8dp" />
+
+        <TextView
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="跑步设置"
+            android:textSize="20sp"
+            android:textColor="#1B3A2E"
+            android:textStyle="bold"
+            android:gravity="center" />
+
+        <View
+            android:layout_width="36dp"
+            android:layout_height="36dp" />
+    </LinearLayout>
+
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:scrollbars="none"
+        android:paddingStart="24dp"
+        android:paddingEnd="24dp"
+        android:paddingTop="20dp"
+        android:paddingBottom="40dp"
+        android:clipToPadding="false">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical">
+
+            <!-- 距离校准 -->
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="距离校准"
+                android:textSize="17sp"
+                android:textStyle="bold"
+                android:textColor="#1B3A2E" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:gravity="center_vertical"
+                android:layout_marginTop="12dp">
+
+                <TextView
+                    android:id="@+id/tvCalibValue"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="×1.00"
+                    android:textSize="26sp"
+                    android:textStyle="bold"
+                    android:textColor="#1B3A2E" />
+
+                <TextView
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="GPS 累计距离系数"
+                    android:textSize="13sp"
+                    android:textColor="#7A8F84"
+                    android:gravity="end" />
+            </LinearLayout>
+
+            <SeekBar
+                android:id="@+id/seekCalib"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:progressTint="#2E9E6B"
+                android:thumbTint="#2E9E6B" />
+
+            <TextView
+                android:id="@+id/tvCalibHint"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:textSize="12sp"
+                android:textColor="#4A6357"
+                android:lineSpacingExtra="4dp" />
+
+            <Button
+                android:id="@+id/btnCalibReset"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="恢复默认（不修正）"
+                android:textSize="14sp"
+                android:textColor="#2E9E6B"
+                android:background="@drawable/bg_white_card"
+                android:paddingTop="10dp"
+                android:paddingBottom="10dp"
+                android:layout_marginTop="12dp" />
+
+            <!-- 保活引导 -->
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="后台保活引导"
+                android:textSize="17sp"
+                android:textStyle="bold"
+                android:textColor="#1B3A2E"
+                android:layout_marginTop="32dp" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="国产 ROM 后台管理很激进，长距离跑步请逐项确认，避免中途被清理丢轨迹。"
+                android:textSize="12sp"
+                android:textColor="#7A8F84"
+                android:lineSpacingExtra="4dp"
+                android:layout_marginTop="6dp" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="1. 自启动 / 关联启动"
+                android:textSize="15sp"
+                android:textColor="#1B3A2E"
+                android:layout_marginTop="18dp" />
+
+            <TextView
+                android:id="@+id/tvAutoStartStatus"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:textSize="12sp"
+                android:textColor="#4A6357"
+                android:layout_marginTop="4dp" />
+
+            <Button
+                android:id="@+id/btnAutoStart"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="去应用详情页设置"
+                android:textSize="14sp"
+                android:textColor="#2E9E6B"
+                android:background="@drawable/bg_white_card"
+                android:paddingTop="10dp"
+                android:paddingBottom="10dp"
+                android:layout_marginTop="8dp" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="2. 后台运行白名单"
+                android:textSize="15sp"
+                android:textColor="#1B3A2E"
+                android:layout_marginTop="22dp" />
+
+            <TextView
+                android:id="@+id/tvBackgroundStatus"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:textSize="12sp"
+                android:textColor="#4A6357"
+                android:layout_marginTop="4dp" />
+
+            <Button
+                android:id="@+id/btnBackground"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="去应用详情页设置"
+                android:textSize="14sp"
+                android:textColor="#2E9E6B"
+                android:background="@drawable/bg_white_card"
+                android:paddingTop="10dp"
+                android:paddingBottom="10dp"
+                android:layout_marginTop="8dp" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="3. 电池不优化"
+                android:textSize="15sp"
+                android:textColor="#1B3A2E"
+                android:layout_marginTop="22dp" />
+
+            <TextView
+                android:id="@+id/tvBatteryStatus"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:textSize="12sp"
+                android:textColor="#4A6357"
+                android:layout_marginTop="4dp" />
+
+            <Button
+                android:id="@+id/btnBattery"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="去设置电池优化"
+                android:textSize="14sp"
+                android:textColor="#2E9E6B"
+                android:background="@drawable/bg_white_card"
+                android:paddingTop="10dp"
+                android:paddingBottom="10dp"
+                android:layout_marginTop="8dp" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="4. 锁定后台（最近任务）"
+                android:textSize="15sp"
+                android:textColor="#1B3A2E"
+                android:layout_marginTop="22dp" />
+
+            <TextView
+                android:id="@+id/tvLockStatus"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:textSize="12sp"
+                android:textColor="#4A6357"
+                android:layout_marginTop="4dp" />
+
+            <Button
+                android:id="@+id/btnLock"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="查看操作说明"
+                android:textSize="14sp"
+                android:textColor="#2E9E6B"
+                android:background="@drawable/bg_white_card"
+                android:paddingTop="10dp"
+                android:paddingBottom="10dp"
+                android:layout_marginTop="8dp" />
+
+        </LinearLayout>
+    </ScrollView>
+
+</LinearLayout>

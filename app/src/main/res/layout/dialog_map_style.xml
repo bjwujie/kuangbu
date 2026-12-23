@@ -1,0 +1,137 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:background="@drawable/bg_white_card"
+    android:padding="20dp">
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="地图底图"
+        android:textColor="#1B3A2E"
+        android:textSize="16sp"
+        android:fontFamily="sans-serif-medium" />
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="4dp"
+        android:text="选择运动地图的底图样式"
+        android:textColor="#7E8F88"
+        android:textSize="13sp" />
+
+    <RadioGroup
+        android:id="@+id/rgMapStyle"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="12dp"
+        android:orientation="vertical">
+
+        <RadioButton
+            android:id="@+id/rbNormal"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:minHeight="56dp"
+            android:button="@null"
+            android:gravity="center_vertical"
+            android:paddingStart="8dp"
+            android:paddingEnd="8dp"
+            android:paddingTop="8dp"
+            android:paddingBottom="8dp"
+            android:drawableStart="@drawable/bg_swatch_normal"
+            android:drawableEnd="@drawable/ic_option_check"
+            android:drawablePadding="12dp"
+            android:text="标准地图（默认，最清晰）"
+            android:textColor="@color/dialog_option_text"
+            android:textSize="16sp"
+            android:background="@drawable/bg_option_row" />
+
+        <RadioButton
+            android:id="@+id/rbSatellite"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:minHeight="56dp"
+            android:button="@null"
+            android:gravity="center_vertical"
+            android:paddingStart="8dp"
+            android:paddingEnd="8dp"
+            android:paddingTop="8dp"
+            android:paddingBottom="8dp"
+            android:drawableStart="@drawable/bg_swatch_satellite"
+            android:drawableEnd="@drawable/ic_option_check"
+            android:drawablePadding="12dp"
+            android:text="卫星图（真实影像）"
+            android:textColor="@color/dialog_option_text"
+            android:textSize="16sp"
+            android:background="@drawable/bg_option_row" />
+
+        <RadioButton
+            android:id="@+id/rbNight"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:minHeight="56dp"
+            android:button="@null"
+            android:gravity="center_vertical"
+            android:paddingStart="8dp"
+            android:paddingEnd="8dp"
+            android:paddingTop="8dp"
+            android:paddingBottom="8dp"
+            android:drawableStart="@drawable/bg_swatch_night"
+            android:drawableEnd="@drawable/ic_option_check"
+            android:drawablePadding="12dp"
+            android:text="夜间地图（深色底）"
+            android:textColor="@color/dialog_option_text"
+            android:textSize="16sp"
+            android:background="@drawable/bg_option_row" />
+    </RadioGroup>
+
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="1dp"
+        android:layout_marginTop="8dp"
+        android:background="#E0EDE6" />
+
+    <CheckBox
+        android:id="@+id/cbHideMapText"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:minHeight="56dp"
+        android:button="@null"
+        android:gravity="center_vertical"
+        android:paddingStart="8dp"
+        android:paddingEnd="8dp"
+        android:paddingTop="8dp"
+        android:paddingBottom="8dp"
+        android:drawableStart="@drawable/bg_swatch_landmark"
+        android:drawableEnd="@drawable/ic_option_check"
+        android:drawablePadding="12dp"
+        android:text="隐藏地标信息（只留底图和轨迹）"
+        android:textColor="@color/dialog_option_text"
+        android:textSize="16sp"
+        android:background="@drawable/bg_option_row" />
+
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="1dp"
+        android:background="#E0EDE6" />
+
+    <TextView
+        android:id="@+id/btnMapDone"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="end"
+        android:layout_marginTop="8dp"
+        android:paddingStart="16dp"
+        android:paddingEnd="16dp"
+        android:paddingTop="10dp"
+        android:paddingBottom="10dp"
+        android:text="完成"
+        android:textColor="#2E9E6B"
+        android:textSize="15sp"
+        android:clickable="true"
+        android:focusable="true"
+        android:background="?attr/selectableItemBackgroundBorderless" />
+
+</LinearLayout>

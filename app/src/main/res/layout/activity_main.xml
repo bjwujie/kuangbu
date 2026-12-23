@@ -1,0 +1,279 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:background="#2B2C34"
+    android:paddingStart="20dp"
+    android:paddingEnd="20dp"
+    android:paddingTop="48dp"
+    android:paddingBottom="60dp"
+    android:clipChildren="false">
+
+    <!-- 顶部：左侧锁定 + 标题居中 + 右侧个人资料入口 -->
+    <FrameLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="2dp">
+
+        <ImageButton
+            android:id="@+id/btnLock"
+            android:layout_width="40dp"
+            android:layout_height="40dp"
+            android:layout_gravity="start|center_vertical"
+            android:src="@drawable/ic_lock_open"
+            android:background="@drawable/bg_history"
+            android:contentDescription="锁定屏幕"
+            android:scaleType="fitCenter"
+            android:padding="9dp" />
+
+        <TextView
+            android:id="@+id/tvStatus"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="准备就绪"
+            android:textSize="20sp"
+            android:textColor="#E8E9ED"
+            android:gravity="center"
+            android:layout_gravity="center_vertical" />
+
+        <ImageButton
+            android:id="@+id/btnProfile"
+            android:layout_width="40dp"
+            android:layout_height="40dp"
+            android:layout_gravity="end|center_vertical"
+            android:src="@drawable/ic_profile"
+            android:background="@drawable/bg_history"
+            android:contentDescription="个人资料"
+            android:scaleType="fitCenter"
+            android:padding="9dp" />
+    </FrameLayout>
+
+    <!-- GPS 状态标签 -->
+    <TextView
+        android:id="@+id/tvGps"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="GPS  待定位"
+        android:textSize="12sp"
+        android:textColor="#B8BAC2"
+        android:background="@drawable/bg_gps"
+        android:paddingStart="14dp"
+        android:paddingEnd="14dp"
+        android:paddingTop="6dp"
+        android:paddingBottom="6dp"
+        android:layout_marginTop="20dp" />
+
+    <!-- 中部数据区：超大数字（Rajdhani 运动风字体） -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:orientation="vertical"
+        android:gravity="center"
+        android:clipChildren="false">
+
+        <TextView
+            android:id="@+id/tvDistance"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="0.00"
+            android:textSize="76sp"
+            android:fontFamily="@font/abel_regular"
+            android:textColor="#FFFFFF"
+            android:textStyle="bold" />
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="公里"
+            android:textSize="14sp"
+            android:textColor="#9BA0AA"
+            android:layout_marginTop="2dp" />
+
+        <TextView
+            android:id="@+id/tvTime"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="00:00"
+            android:textSize="46sp"
+            android:fontFamily="@font/abel_regular"
+            android:textColor="#FFFFFF"
+            android:textStyle="bold"
+            android:layout_marginTop="28dp" />
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="时长"
+            android:textSize="14sp"
+            android:textColor="#9BA0AA" />
+
+        <TextView
+            android:id="@+id/tvPace"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="--'--"
+            android:textSize="40sp"
+            android:fontFamily="@font/abel_regular"
+            android:textColor="#FFFFFF"
+            android:textStyle="bold"
+            android:layout_marginTop="26dp" />
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="平均配速"
+            android:textSize="14sp"
+            android:textColor="#9BA0AA" />
+
+        <TextView
+            android:id="@+id/tvElevation"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="步数  0    ·    累计爬升  0 m"
+            android:textSize="14sp"
+            android:textColor="#9BA0AA"
+            android:layout_marginTop="20dp" />
+    </LinearLayout>
+
+    <!-- 底部：正常按钮组 / 锁定态解锁按钮，两者互斥 -->
+    <FrameLayout
+        android:id="@+id/btnBar"
+        android:layout_width="match_parent"
+        android:layout_height="84dp"
+        android:layout_marginTop="12dp"
+        android:clipChildren="false">
+
+        <LinearLayout
+            android:id="@+id/normalBar"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:orientation="horizontal"
+            android:gravity="center_vertical"
+            android:clipChildren="false">
+
+            <ImageButton
+                android:id="@+id/btnShare"
+                android:layout_width="52dp"
+                android:layout_height="52dp"
+                android:src="@drawable/ic_share"
+                android:background="@drawable/bg_history"
+                android:contentDescription="分享最近记录"
+                android:scaleType="fitCenter"
+                android:padding="13dp" />
+
+            <FrameLayout
+                android:layout_width="84dp"
+                android:layout_height="84dp"
+                android:layout_marginStart="12dp"
+                android:clipChildren="false">
+
+                <ImageButton
+                    android:id="@+id/btnToggle"
+                    android:layout_width="84dp"
+                    android:layout_height="84dp"
+                    android:src="@drawable/ic_play"
+                    android:background="@drawable/bg_play"
+                    android:contentDescription="开始或暂停"
+                    android:scaleType="fitCenter"
+                    android:padding="20dp" />
+            </FrameLayout>
+
+            <FrameLayout
+                android:id="@+id/stopWrap"
+                android:layout_width="84dp"
+                android:layout_height="84dp"
+                android:layout_marginStart="16dp"
+                android:clipChildren="false">
+
+                <ImageButton
+                    android:id="@+id/btnStop"
+                    android:layout_width="84dp"
+                    android:layout_height="84dp"
+                    android:src="@drawable/ic_stop"
+                    android:background="@drawable/bg_stop"
+                    android:contentDescription="结束并记录"
+                    android:scaleType="fitCenter"
+                    android:padding="22dp" />
+
+                <com.wujie.runtrack.RingProgressView
+                    android:id="@+id/ringStop"
+                    android:layout_width="84dp"
+                    android:layout_height="84dp" />
+
+                <TextView
+                    android:id="@+id/hintStop"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="top|center_horizontal"
+                    android:translationY="-30dp"
+                    android:text="长按结束"
+                    android:textSize="12sp"
+                    android:textColor="#FFFFFF"
+                    android:background="@drawable/bg_hint"
+                    android:paddingStart="10dp"
+                    android:paddingEnd="10dp"
+                    android:paddingTop="5dp"
+                    android:paddingBottom="5dp"
+                    android:visibility="gone" />
+            </FrameLayout>
+
+            <ImageButton
+                android:id="@+id/btnHistory"
+                android:layout_width="52dp"
+                android:layout_height="52dp"
+                android:src="@drawable/ic_history"
+                android:background="@drawable/bg_history"
+                android:contentDescription="历史记录"
+                android:scaleType="fitCenter"
+                android:padding="13dp"
+                android:layout_marginStart="12dp" />
+        </LinearLayout>
+
+        <!-- 锁定态：只剩一个居中的黄色解锁按钮 -->
+        <FrameLayout
+            android:id="@+id/unlockBar"
+            android:layout_width="match_parent"
+            android:layout_height="84dp"
+            android:visibility="gone"
+            android:clipChildren="false">
+
+            <FrameLayout
+                android:layout_width="84dp"
+                android:layout_height="84dp"
+                android:layout_gravity="center"
+                android:clipChildren="false">
+
+                <ImageButton
+                    android:id="@+id/btnUnlock"
+                    android:layout_width="84dp"
+                    android:layout_height="84dp"
+                    android:src="@drawable/ic_lock"
+                    android:background="@drawable/bg_unlock"
+                    android:contentDescription="长按解锁"
+                    android:scaleType="fitCenter"
+                    android:padding="22dp" />
+
+                <com.wujie.runtrack.RingProgressView
+                    android:id="@+id/ringUnlock"
+                    android:layout_width="84dp"
+                    android:layout_height="84dp" />
+
+                <TextView
+                    android:id="@+id/hintUnlock"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="top|center_horizontal"
+                    android:translationY="-30dp"
+                    android:text="长按解锁"
+                    android:textSize="12sp"
+                    android:textColor="#FFFFFF"
+                    android:background="@drawable/bg_hint"
+                    android:paddingStart="10dp"
+                    android:paddingEnd="10dp"
+                    android:paddingTop="5dp"
+                    android:paddingBottom="5dp"
+                    android:visibility="gone" />
+            </FrameLayout>
+        </FrameLayout>
+    </FrameLayout>
+
+</LinearLayout>

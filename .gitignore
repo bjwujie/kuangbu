@@ -1,0 +1,23 @@
+# 本地配置
+local.properties
+.idea/
+*.iml
+
+# 编译产物
+.gradle/
+build/
+app/build/
+captures/
+output.json
+
+# 备份与调试文件
+backup-*/
+_*.png
+_*.jpg
+_*.miora
+_testdata/
+
+# 安装包与压缩包（APK 走 GitHub Release）
+*.apk
+*.rar
+*.zip

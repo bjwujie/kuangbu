@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- “初阶跑者”胶囊底：主色 #2E9E6B 约 10% 透明 -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="rectangle">
+    <solid android:color="#1A2E9E6B" />
+    <corners android:radius="100dp" />
+</shape>

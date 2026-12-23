@@ -1,0 +1,121 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/bottomBar"
+    android:layout_width="match_parent"
+    android:layout_height="80dp"
+    android:background="#FF202026"
+    android:elevation="8dp"
+    android:clipChildren="false">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:orientation="horizontal"
+        android:gravity="center_vertical">
+
+        <!-- 赛事 -->
+        <LinearLayout
+            android:id="@+id/tabRace"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:orientation="vertical"
+            android:gravity="center"
+            android:clickable="true"
+            android:focusable="true"
+            android:background="?attr/selectableItemBackgroundBorderless">
+
+            <ImageView
+                android:id="@+id/icoRace"
+                android:layout_width="24dp"
+                android:layout_height="24dp"
+                android:src="@drawable/ic_tab_race"
+                android:contentDescription="赛事" />
+
+            <TextView
+                android:id="@+id/txtRace"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="赛事"
+                android:textSize="11sp"
+                android:textColor="#B8BAC2"
+                android:layout_marginTop="3dp" />
+        </LinearLayout>
+
+        <!-- 中间占位（凸起的首页键盖在这上面） -->
+        <View
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1" />
+
+        <!-- 我的 -->
+        <LinearLayout
+            android:id="@+id/tabMe"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:orientation="vertical"
+            android:gravity="center"
+            android:clickable="true"
+            android:focusable="true"
+            android:background="?attr/selectableItemBackgroundBorderless">
+
+            <ImageView
+                android:id="@+id/icoMe"
+                android:layout_width="24dp"
+                android:layout_height="24dp"
+                android:src="@drawable/ic_tab_me"
+                android:contentDescription="我的" />
+
+            <TextView
+                android:id="@+id/txtMe"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="我的"
+                android:textSize="11sp"
+                android:textColor="#B8BAC2"
+                android:layout_marginTop="3dp" />
+        </LinearLayout>
+    </LinearLayout>
+
+    <!-- 中间凸起：去运动（抬高绘制层级，向上凸出 24dp） -->
+    <LinearLayout
+        android:id="@+id/tabHome"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center|top"
+        android:orientation="vertical"
+        android:gravity="center_horizontal"
+        android:translationY="-12dp"
+        android:elevation="4dp"
+        android:clipChildren="false"
+        android:clickable="true"
+        android:focusable="true"
+        android:background="?attr/selectableItemBackgroundBorderless">
+
+        <FrameLayout
+            android:layout_width="56dp"
+            android:layout_height="56dp"
+            android:background="@drawable/bg_play"
+            android:clipChildren="false">
+
+            <ImageView
+                android:id="@+id/icoHome"
+                android:layout_width="28dp"
+                android:layout_height="28dp"
+                android:layout_gravity="center"
+                android:src="@drawable/ic_tab_home"
+                android:contentDescription="去运动" />
+        </FrameLayout>
+
+        <TextView
+            android:id="@+id/txtHome"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+                android:text="首页"
+                android:textSize="11sp"
+                android:textColor="#4CAF50"
+                android:layout_marginTop="2dp" />
+    </LinearLayout>
+
+</FrameLayout>
