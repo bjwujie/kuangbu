@@ -17,9 +17,11 @@ Kotlin · Android SDK 35（minSdk 26）· 高德地图 3D · Gradle 8.7 + AGP 8.
 
 ## 截图
 
-<img src="screenshot/05-me.jpg" width="260">
-
-> 首页、跑步、历史、海报截图待补拍后加入 `screenshot/` 目录，并按 `01-home.jpg`、`02-running.jpg`、`03-history.jpg`、`04-poster.jpg` 命名引用。
+<img src="screenshot/01-home.jpg" width="240">
+<img src="screenshot/02-running.jpg" width="240">
+<img src="screenshot/03-history.jpg" width="240">
+<img src="screenshot/04-poster.jpg" width="240">
+<img src="screenshot/05-me.jpg" width="240">
 
 ## 下载
 
